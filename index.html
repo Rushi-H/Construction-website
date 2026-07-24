@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERTEX | Construction</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff6b00;
+            --dark: #1a1a1a;
+            --light: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.4s ease;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo span {
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://source.unsplash.com/random/1920x1080/?construction-site') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5%;
+            color: white;
+            z-index: 2;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            background: var(--primary);
+            color: white;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.4);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 0, 0.5);
+        }
+        
+        /* Sections */
+        section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+        
+        .section-title span {
+            color: var(--primary);
+        }
+        
+        /* About */
+        .about {
+            background: #f8f9fa;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .about-img {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .about-img:hover img {
+            transform: scale(1.08);
+        }
+        
+        /* Services */
+        .services {
+            background: white;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(255, 107, 0, 0.15);
+        }
+        
+        .service-icon {
+            height: 200px;
+            background: linear-gradient(135deg, #ff6b00, #ff8c33);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+        
+        .service-content {
+            padding: 2rem;
+        }
+        
+        /* Projects */
+        .projects {
+            background: var(--dark);
+            color: white;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .project-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 420px;
+        }
+        
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .project-card:hover img {
+            transform: scale(1.12);
+        }
+        
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            padding: 2rem 1.5rem 1.5rem;
+            color: white;
+        }
+        
+        /* Stats */
+        .stats {
+            background: linear-gradient(135deg, var(--dark), #2a2a2a);
+            color: white;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+        }
+        
+        .stat-item h3 {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background: #f8f9fa;
+        }
+        
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        
+        /* Contact */
+        .contact {
+            background: var(--dark);
+            color: white;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+        }
+        
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        input, textarea {
+            padding: 16px 20px;
+            border: none;
+            border-radius: 12px;
+            background: #333;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: #111;
+            color: #aaa;
+            padding: 4rem 5% 2rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">VERTEX <span>CONSTRUCTION</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu" id="mobileMenu">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">EST. 2008 • AWARD WINNING</div>
+            <h1>BUILDING TOMORROW'S<br>LANDMARKS TODAY</h1>
+            <p>Premium construction services with unmatched precision, innovation, and quality. From concept to completion.</p>
+            <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })" class="cta-button">
+                START YOUR PROJECT
+            </button>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about">
+        <h2 class="section-title">Crafting Excellence <span>Since 2008</span></h2>
+        <div class="about-grid">
+            <div class="about-img">
+                <img src="https://source.unsplash.com/random/800x600/?construction-team" alt="Our Team">
+            </div>
+            <div>
+                <h3 style="font-size: 2.2rem; margin-bottom: 1.5rem;">We don't just build structures.<br>We build legacies.</h3>
+                <p style="font-size: 1.2rem; margin-bottom: 1.5rem;">With over 15 years of experience and 250+ completed projects, Vertex Construction has become synonymous with trust, innovation, and superior craftsmanship.</p>
+                
+                <div style="display: flex; gap: 2rem; margin: 3rem 0;">
+                    <div>
+                        <h4 style="color: var(--primary); font-size: 2.5rem;">250+</h4>
+                        <p>Projects Completed</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--primary); font-size: 2.5rem;">98%</h4>
+                        <p>Client Satisfaction</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--primary); font-size: 2.5rem;">45</h4>
+                        <p>Expert Engineers</p>
+                    </div>
+                </div>
+                
+                <a href="#contact" class="cta-button" style="display: inline-block;">GET IN TOUCH</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="services">
+        <h2 class="section-title">Our <span>Expertise</span></h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Commercial Construction</h3>
+                    <p>Modern office buildings, retail spaces, and industrial complexes built with cutting-edge technology and sustainable practices.</p>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Residential Projects</h3>
+                    <p>Luxury homes, apartment complexes, and custom villas designed for comfort, style, and longevity.</p>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-road"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Infrastructure</h3>
+                    <p>Bridges, roads, tunnels, and public facilities that connect communities and stand the test of time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3 id="count1">250</h3>
+                <p>Projects Delivered</p>
+            </div>
+            <div class="stat-item">
+                <h3 id="count2">120</h3>
+                <p>Happy Clients</p>
+            </div>
+            <div class="stat-item">
+                <h3 id="count3">15</h3>
+                <p>Years Experience</p>
+            </div>
+            <div class="stat-item">
+                <h3 id="count4">98</h3>
+                <p>% On-Time Delivery</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="projects">
+        <h2 class="section-title">Featured <span>Projects</span></h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <img src="https://source.unsplash.com/random/600x400/?skyscraper" alt="Skyline Tower">
+                <div class="project-overlay">
+                    <h3>Skyline Tower</h3>
+                    <p>42-story commercial landmark • Completed 2025</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://source.unsplash.com/random/600x400/?luxury-villa" alt="Harbor Villas">
+                <div class="project-overlay">
+                    <h3>Harbor Villas</h3>
+                    <p>Luxury waterfront residences • Completed 2024</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://source.unsplash.com/random/600x400/?bridge" alt="River Bridge">
+                <div class="project-overlay">
+                    <h3>RiverLink Bridge</h3>
+                    <p>Major infrastructure project • Completed 2023</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <h2 class="section-title">What Our Clients Say</h2>
+        <div class="testimonial-slider" id="testimonialSlider">
+            <div class="testimonial">
+                <p style="font-size: 1.3rem; font-style: italic; margin-bottom: 2rem;">"Vertex transformed our vision into reality. Their attention to detail and commitment to deadlines is unmatched in the industry."</p>
+                <strong>— Michael Chen, CEO of Horizon Corp</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <h2 class="section-title" style="color: white;">Let's Build Something <span>Great</span></h2>
+        <div class="contact-grid">
+            <div>
+                <h3 style="margin-bottom: 2rem;">Get in touch with us</h3>
+                <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+                <p><strong>Email:</strong> hello@vertexconstruction.com</p>
+                <p><strong>Address:</strong> 123 Builder Avenue, Metro City, MC 45678</p>
+                
+                <div style="margin-top: 3rem;">
+                    <h4>Follow Us</h4>
+                    <div style="font-size: 2rem; margin-top: 1rem; display: flex; gap: 1.5rem;">
+                        <i class="fab fa-facebook"></i>
+                        <i class="fab fa-instagram"></i>
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <form id="contactForm">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="email" id="email" placeholder="Email Address" required>
+                <input type="tel" id="phone" placeholder="Phone Number">
+                <textarea id="message" rows="6" placeholder="Tell us about your project..." required></textarea>
+                <button type="submit" class="cta-button" style="width: 100%;">SEND MESSAGE</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h3 style="color: white; margin-bottom: 1rem;">VERTEX</h3>
+                <p>Building excellence since 2008. Transforming skylines and communities.</p>
+            </div>
+            <div>
+                <h4 style="color: white; margin-bottom: 1rem;">Quick Links</h4>
+                <p><a href="#about" style="color: #aaa; text-decoration: none;">About Us</a></p>
+                <p><a href="#services" style="color: #aaa; text-decoration: none;">Services</a></p>
+                <p><a href="#projects" style="color: #aaa; text-decoration: none;">Projects</a></p>
+            </div>
+            <div>
+                <h4 style="color: white; margin-bottom: 1rem;">Services</h4>
+                <p>Commercial</p>
+                <p>Residential</p>
+                <p>Infrastructure</p>
+                <p>Renovation</p>
+            </div>
+            <div>
+                <h4 style="color: white; margin-bottom: 1rem;">Newsletter</h4>
+                <p>Stay updated with our latest projects and industry insights.</p>
+                <input type="email" placeholder="Your email" style="padding: 12px; width: 100%; border-radius: 8px; border: none; margin-top: 1rem;">
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #333;">
+            &copy; 2026 Vertex Construction. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.background = 'rgba(26, 26, 26, 0.98)';
+                navLinks.style.padding = '1rem';
+            }
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.style.padding = '0.8rem 0';
+                navbar.style.background = 'rgba(26, 26, 26, 0.98)';
+            } else {
+                navbar.style.padding = '1rem 0';
+            }
+        });
+        
+        // Counter Animation
+        function animateCounter(id, target, duration = 2000) {
+            const element = document.getElementById(id);
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = 0;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current) + (id === 'count4' ? '%' : '+');
+            }, 16);
+        }
+        
+        // Trigger counters when scrolled into view
+        let countersTriggered = false;
+        
+        function checkScroll() {
+            const statsSection = document.querySelector('.stats');
+            const rect = statsSection.getBoundingClientRect();
+            
+            if (rect.top <= window.innerHeight * 0.8 && !countersTriggered) {
+                animateCounter('count1', 250);
+                animateCounter('count2', 120);
+                animateCounter('count3', 15);
+                animateCounter('count4', 98);
+                countersTriggered = true;
+            }
+        }
+        
+        window.addEventListener('scroll', checkScroll);
+        
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            
+            if (name) {
+                alert(`Thank you, ${name}! Your message has been received. We'll contact you within 24 hours.`);
+                contactForm.reset();
+            }
+        });
+        
+        // Smooth scrolling for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        
+        // Fade in animations
+        function handleFadeIns() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(el => observer.observe(el));
+        }
+        
+        // Initialize everything
+        window.onload = function() {
+            // Add fade-in class to major sections
+            const sections = document.querySelectorAll('section');
+            sections.forEach((section, index) => {
+                if (index > 0) section.classList.add('fade-in');
+            });
+            
+            handleFadeIns();
+            
+            // Make navbar links active on scroll
+            window.addEventListener('scroll', () => {
+                const sections = document.querySelectorAll('section');
+                const navLinks = document.querySelectorAll('.nav-links a');
+                
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (scrollY >= sectionTop - 300) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            // Keyboard accessibility
+            document.addEventListener('keydown', (e) => {
+                if (e.key === '/' && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+                    document.getElementById('name').focus();
+                    e.preventDefault();
+                }
+            });
+        };
+        
+        console.log('%c✅ Vertex Construction Website Loaded Successfully!', 'color: #ff6b00; font-size: 16px; font-weight: bold;');
+    </script>
+</body>
+</html>
